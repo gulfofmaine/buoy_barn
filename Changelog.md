@@ -8,6 +8,13 @@ Changes:
 
 Fixes:
 
+## 0.12.4 - 2026-12-13
+### Other Changes
+* Upgrade k8s Redis broker to 7.4.11 by @abkfenris in https://github.com/gulfofmaine/buoy_barn/pull/1982
+
+
+**Full Changelog**: https://github.com/gulfofmaine/buoy_barn/compare/v0.12.3...v0.12.4
+
 ## 0.12.3 - 2026-12-13
 ### Other Changes
 * MQTT k8s by @abkfenris in https://github.com/gulfofmaine/buoy_barn/pull/1968

@@ -39,7 +39,7 @@ dependencies = [
   "redis<8",
   "scipy>=1.14.1",
   "sentry-sdk~=2.77.0",
-  "slack-sdk~=3.46.0",
+  "slack-sdk~=3.49.0",
   "vcrpy~=9.4",
   "verbose-csrf-middleware>=6",
   "whitenoise~=6.7",

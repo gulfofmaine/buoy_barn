@@ -8,6 +8,26 @@ Changes:
 
 Fixes:
 
+## 0.12.3 - 2026-12-13
+### Other Changes
+* MQTT k8s by @abkfenris in https://github.com/gulfofmaine/buoy_barn/pull/1968
+### Dependency Updates
+* Update getsentry/action-release digest to e6703d0 by @renovate[bot] in https://github.com/gulfofmaine/buoy_barn/pull/1935
+* Update pre-commit hook astral-sh/ruff-pre-commit to v0.17.5 by @renovate[bot] in https://github.com/gulfofmaine/buoy_barn/pull/1970
+* Update j178/prek-action action to v3.1.1 by @renovate[bot] in https://github.com/gulfofmaine/buoy_barn/pull/1969
+* Lock file maintenance by @renovate[bot] in https://github.com/gulfofmaine/buoy_barn/pull/1951
+* Update github/codeql-action action to v4.39.4 by @renovate[bot] in https://github.com/gulfofmaine/buoy_barn/pull/1972
+* Update pre-commit hook astral-sh/ruff-pre-commit to v0.17.6 by @renovate[bot] in https://github.com/gulfofmaine/buoy_barn/pull/1973
+* Update dependency django to v6.1.4 [SECURITY] by @renovate[bot] in https://github.com/gulfofmaine/buoy_barn/pull/1975
+* Update dependency xarray to ~=2026.12.0 by @renovate[bot] in https://github.com/gulfofmaine/buoy_barn/pull/1980
+* Update gulfofmaine/odp-releaser digest to 2334c4e by @renovate[bot] in https://github.com/gulfofmaine/buoy_barn/pull/1977
+* Update ghcr.io/astral-sh/uv:python3.14-trixie-slim Docker digest to 7e6ab7c by @renovate[bot] in https://github.com/gulfofmaine/buoy_barn/pull/1976
+* Update dependency sentry-sdk to ~=2.77.0 by @renovate[bot] in https://github.com/gulfofmaine/buoy_barn/pull/1978
+* Update dependency slack-sdk to ~=3.49.0 by @renovate[bot] in https://github.com/gulfofmaine/buoy_barn/pull/1979
+
+
+**Full Changelog**: https://github.com/gulfofmaine/buoy_barn/compare/v0.12.2...v0.12.3
+
 ## 0.12.2 - 2026-11-16
 
 ### Other Changes

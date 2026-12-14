@@ -38,7 +38,7 @@ dependencies = [
   # 8.0 defaults to RESP3 and sends HELLO with no RESP2 fallback, which our Redis rejects.
   "redis<8",
   "scipy>=1.14.1",
-  "sentry-sdk~=2.74.0",
+  "sentry-sdk~=2.77.0",
   "slack-sdk~=3.46.0",
   "vcrpy~=9.4",
   "verbose-csrf-middleware>=6",

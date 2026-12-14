@@ -43,7 +43,7 @@ dependencies = [
   "vcrpy~=9.4",
   "verbose-csrf-middleware>=6",
   "whitenoise~=6.7",
-  "xarray~=2026.9.0",
+  "xarray~=2026.12.0",
 ]
 
 [dependency-groups]

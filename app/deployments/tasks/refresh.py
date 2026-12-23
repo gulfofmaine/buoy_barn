@@ -221,7 +221,9 @@ def update_values_for_timeseries(
         )
 
         for series in timeseries:
-            filtered_df = filter_dataframe(timeseries_df, series.variable)
+            filtered_df = filter_dataframe(
+                timeseries_df, series.variable, dataset=series.dataset.name
+            )
 
             extra_context = {
                 "timeseries": timeseries,

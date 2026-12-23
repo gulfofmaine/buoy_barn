@@ -18,12 +18,22 @@ TIME_COLUMN = "time"
 VALUE_COLUMN = "value"
 
 
-def filter_dataframe(df_to_filter: pd.DataFrame, column: str) -> pd.DataFrame:
+def filter_dataframe(
+    df_to_filter: pd.DataFrame,
+    column: str,
+    dataset: str | None = None,
+) -> pd.DataFrame:
     """Remove invalid times and for the specified column, and renames time and value columns"""
-    filtered_df = df_to_filter[df_to_filter[ERDDAP_TIME_COLUMN].notna()]
-    column_name = [col for col in filtered_df.columns if col.split(" ")[0] == column][0]
-    filtered_df = filtered_df[filtered_df[column_name].notna()]
-    filtered_df = filtered_df[[ERDDAP_TIME_COLUMN, column_name]]
+    column_name = next(
+        (col for col in df_to_filter.columns if col.split(" ")[0] == column),
+        None,
+    )
+    if column_name is None:
+        source = f"ERDDAP dataset {dataset!r}" if dataset else "the ERDDAP response"
+        msg = f"Variable {column!r} is not present in {source}"
+        raise KeyError(msg)
+    mask = df_to_filter[ERDDAP_TIME_COLUMN].notna() & df_to_filter[column_name].notna()
+    filtered_df = df_to_filter.loc[mask, [ERDDAP_TIME_COLUMN, column_name]]
     filtered_df = filtered_df.rename(
         columns={column_name: VALUE_COLUMN, ERDDAP_TIME_COLUMN: "time"},
     )

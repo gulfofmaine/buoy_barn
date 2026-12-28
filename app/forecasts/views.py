@@ -3,15 +3,27 @@
 import logging
 from datetime import UTC
 from json import JSONDecodeError
+from math import isfinite
 
 from rest_framework import viewsets
-from rest_framework.exceptions import APIException, NotFound
+from rest_framework.exceptions import APIException, NotFound, ParseError
 from rest_framework.response import Response
 
 from forecasts.forecasts import forecast_list
 from forecasts.serializers import ForecastSerializer
 
 logger = logging.getLogger(__name__)
+
+
+def _parse_coordinate(params, name):
+    detail = f"`{name}` must be a number."
+    try:
+        value = float(params[name])
+    except ValueError:
+        raise ParseError(detail=detail) from None
+    if not isfinite(value):
+        raise ParseError(detail=detail)
+    return value
 
 
 class ForecastViewSet(viewsets.ViewSet):
@@ -34,13 +46,13 @@ class ForecastViewSet(viewsets.ViewSet):
         data = seralizer.data
 
         if "lat" in request.query_params:
-            lat = float(request.query_params["lat"])
+            lat = _parse_coordinate(request.query_params, "lat")
             data["latitude"] = lat
         else:
             data["latitude"] = "`lat` parameter not specified"
 
         if "lon" in request.query_params:
-            lon = float(request.query_params["lon"])
+            lon = _parse_coordinate(request.query_params, "lon")
             data["longitude"] = lon
         else:
             data["longitude"] = "`lon` parameter not specified"

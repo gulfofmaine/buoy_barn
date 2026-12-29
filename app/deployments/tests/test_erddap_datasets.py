@@ -4,11 +4,12 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import httpx2
+import pandas as pd
 import pytest
 from erddapy import ERDDAP
 
 from buoy_barn.http import ERDDAPHTTPError
-from deployments.utils.erddap_datasets import retrieve_dataframe
+from deployments.utils.erddap_datasets import filter_dataframe, retrieve_dataframe
 
 CSVP = "time (UTC),temp (C)\n2024-01-01T00:00:00Z,1.5\n2023-01-01T00:00:00Z,2.5\n"
 
@@ -58,3 +59,29 @@ def test_retrieve_dataframe_raises_erddap_error_with_body():
         retrieve_dataframe(server, "test_dataset", {}, [])
 
     assert exc_info.value.__cause__.response.status_code == 404
+
+
+def test_filter_dataframe_keeps_rows_with_time_and_value():
+    df = pd.DataFrame(
+        {
+            "time (UTC)": ["2024-01-01T00:00:00Z", None, "2024-01-02T00:00:00Z"],
+            "temp (C)": [1.5, 2.0, None],
+        },
+    )
+
+    filtered = filter_dataframe(df, "temp", dataset="test_dataset")
+
+    assert list(filtered.columns) == ["time", "value"]
+    assert list(filtered["value"]) == [1.5]
+    assert str(filtered["time"].iloc[0]).startswith("2024-01-01")
+
+
+def test_filter_dataframe_missing_variable_names_dataset_and_variable():
+    df = pd.DataFrame({"time (UTC)": ["2024-01-01T00:00:00Z"], "temp (C)": [1.5]})
+
+    with pytest.raises(
+        KeyError, match="not present in ERDDAP dataset 'test_dataset'"
+    ) as exc_info:
+        filter_dataframe(df, "salinity", dataset="test_dataset")
+
+    assert "salinity" in str(exc_info.value)
